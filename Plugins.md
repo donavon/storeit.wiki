@@ -1,0 +1,1 @@
+Storeit now support third part pluins! Yay! More to come.
