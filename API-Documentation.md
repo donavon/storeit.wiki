@@ -75,13 +75,13 @@ Returns `true` if the key is found.
 
 #### `store.set`
 
-**store.set(key:string, value:Object):Result**
+**store.set(key?:string, value:Object):Result**
 
 This will add (if the key does not exist) or modify (if it exists) an object in the store.
 
 Where:
 
-* **key:string** - The unique key that you wish to set.
+* **key?:string** - The unique key that you wish to set. If you do not specify a key, Storeit will derive the key from the value using the `primaryKey` value set in `options` (default = "id")
 * **value:Any** - The value that you wish to set. `value` may be an object, array, number, or a string.
 You may pass a "partial" object that will "extend" into any existing object.
 
@@ -89,7 +89,7 @@ To tell if the operation added a new key, or modified an existing key, you can l
 
 Example (assuming key does not exist):
 ```javascript
-result = store.set("ID123", {foo:""});
+result = store.set({id: "ID123", foo:""});
 // result.action = Storeit.Action.added
 // result.key = "ID123"
 // result.value is {foo:""}
@@ -252,5 +252,6 @@ The namespace that you passed to the constructor.
 
 Where `Options` has the following properties:
 
-* **publish:Boolean** - Speified whether this store should publish events. (default = `true`)
-* **publishRemoveOnClear:Boolean** - Speified whether `EventName.removed` events are published for each item when calling `store.clear`. (default = `false`)
+* **publish:Boolean** - Specifies whether this store should publish events. (default = `true`)
+* **publishRemoveOnClear:Boolean** - Specifies whether `EventName.removed` events are published for each item when calling `store.clear`. (default = `false`)
+* **primaryKey:string** - If you call `set` wand exclude the `key`, Storeit will use this key. (default = "id")
