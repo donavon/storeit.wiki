@@ -254,4 +254,4 @@ Where `Options` has the following properties:
 
 * **publish:Boolean** - Specifies whether this store should publish events. (default = `true`)
 * **publishRemoveOnClear:Boolean** - Specifies whether `EventName.removed` events are published for each item when calling `store.clear`. (default = `false`)
-* **primaryKey:string** - If you call `set` wand exclude the `key`, Storeit will use this key. (default = "id")
+* **primaryKey:string** - If you call `set` and exclude the `key`, Storeit will use this key. (default = "id")
