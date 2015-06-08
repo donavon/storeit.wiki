@@ -92,12 +92,12 @@ Example (assuming key does not exist):
 result = store.set({id: "ID123", foo:""});
 // result.action = Storeit.Action.added
 // result.key = "ID123"
-// result.value is {foo:""}
+// result.value is {id: "ID123", foo:""}
 
 result = store.set("ID123", {bar:""});
 // result.action = Storeit.Action.modified
 // result.key = "ID123"
-// result.value is {foo:"", bar:""}
+// result.value is {id: "ID123", foo:"", bar:""}
 ```
 
 **Note:** This will also publish either an `EventName.added` or a `EventName.modified` event.
